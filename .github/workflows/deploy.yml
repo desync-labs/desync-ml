@@ -1,0 +1,62 @@
+# name: Deploy
+
+# on:
+#   push:
+#     branches:
+#       - master
+
+# jobs:
+#   deploy:
+#     runs-on: ubuntu-latest
+#     environment: Demo
+    
+#     steps:
+#       - name: Test environment variables
+#         run: |
+#           echo "Actor: ${{ github.actor }}"
+#           echo "Token: ${{ secrets.GIT_ACCESS_TOKEN }}"
+
+#       - name: Checkout code
+#         uses: actions/checkout@v3
+
+#       - name: Install SSH key
+#         uses: shimataro/ssh-key-action@v2
+#         with:
+#           key: ${{ secrets.SSH_PRIVATE_KEY }}
+#           known_hosts: ${{ secrets.KNOWN_HOSTS }}
+
+#       - name: Deploy to server
+#         env:
+#           SERVER_IP: ${{ secrets.SERVER_IP }}
+#           SERVER_USER: ${{ secrets.SERVER_USER }}
+#           GITHUB_ACTOR: ${{ github.actor }}
+#           GITHUB_TOKEN: ${{ secrets.GIT_ACCESS_TOKEN }}
+#         run: |
+#           ssh -o StrictHostKeyChecking=no $SERVER_USER@$SERVER_IP << EOF
+#             set -ex
+
+#             echo "Navigating to the project directory..."
+#             cd fathom-ml-models/
+
+#             echo "Configuring Git credentials..."
+#             git config --local credential.helper store
+#             echo "https://${GITHUB_ACTOR}:${GITHUB_TOKEN}@github.com" > ~/.git-credentials
+
+#             echo "Fetching the latest changes..."
+#             git fetch origin master
+
+#             echo "Resetting the repository to the latest commit..."
+#             git reset --hard origin/master
+
+#             echo "Cleaning up Git credentials..."
+#             git config --local --unset credential.helper
+#             rm -f ~/.git-credentials
+
+#             echo "Shutting down the current Docker containers..."
+#             docker compose -f docker/docker-compose.yml down
+
+#             echo "Building and starting Docker containers..."
+#             docker compose -f docker/docker-compose.yml up -d --build
+
+#             echo "Deployment complete."
+#           EOF

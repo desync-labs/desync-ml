@@ -1,0 +1,22 @@
+## Generic single-database configuration
+
+When there are any changes in `models.py` file, you need to run alembic migration. There are two commands that you need to run. 
+The first command (alembic revision) is for generating migration script. You need to run it locally, it will add changes in the project, which you should commit to github.
+The second command (alembic upgread head) is for applying the migration changes to the database. You can run this command locally to upgread local database. Also, you can run it on production to upgread the production database. However, you should not run the first command on production, since the scripts are already generated beforehand and pulled from github.
+
+Therefore, here are the commands to run migration locally (will generate migration scripts and apply the changes to local DB):
+```
+docker build -t migration -f docker/Dockerfile.migration .
+docker run --rm \
+    -v ./alembic:/app/alembic \
+    -v ./alembic.ini:/app/alembic.ini \
+    -e GENERATE_SCRIPTS=true \
+    -e MIGRATION_MESSAGE="Your migration message here" \
+    migration
+```
+
+And here are the commands for production (it will just apply the changes to the database without generating migration scripts):
+```
+docker build -t migration -f docker/Dockerfile.migration .
+docker run --rm -e GENERATE_SCRIPTS=false migration
+```
