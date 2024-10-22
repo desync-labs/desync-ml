@@ -2,8 +2,9 @@ from app.models import ModelTrainingQueue, ModelTrainingStatus
 from datetime import datetime, UTC
 from sqlalchemy import delete, asc, update
 from app.database import SessionLocal
+import os
 
-PATIENCE_INTERVAL_MINUTES = 5
+PATIENCE_INTERVAL_MINUTES = int(os.getenv('PATIENCE_INTERVAL_MINUTES', 10))
 
 HOURLY_DATA_DEPENDENT_MODELS = [
     "06_xdc_1m_from_xdc_8h_multi",

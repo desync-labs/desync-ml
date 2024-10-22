@@ -17,8 +17,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy the rest of the application into the container
 COPY . /app/
 
-# Healthcheck to clean files older than 1 hour in /tmp every 30 minutes
-HEALTHCHECK --interval=30m CMD find /tmp -mindepth 1 -mmin +60 -exec rm -rf {} \; || exit 0
+# Healthcheck to clean files older than 4 hours in /tmp every 30 minutes
+HEALTHCHECK --interval=30m CMD find /tmp -mindepth 1 -mmin +240 -exec rm -rf {} \; || exit 0
 
 # Run the application
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8001"]
