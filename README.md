@@ -81,6 +81,13 @@ docker build -t monitoring -f docker/Dockerfile.monitoring .
 docker run -d --name monitoring --link mlflow monitoring
 ```
 
+### Cleanup worker
+To run cleanup worker:
+```
+docker build -t cleanup -f docker/Dockerfile.cleanup .
+docker run -d --name cleanup --link mlflow -v ./mlartifacts:/app/mlartifacts -v ./mlruns:/app/mlruns cleanup
+```
+
 ### Portainer
 ```
 docker volume create portainer_data

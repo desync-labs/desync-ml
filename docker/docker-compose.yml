@@ -36,6 +36,16 @@ services:
       dockerfile: docker/Dockerfile.monitoring
     depends_on:
       - mlflow
+
+  cleanup:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.cleanup
+    depends_on:
+      - mlflow
+    volumes:
+      - ../mlartifacts:/app/mlartifacts # Bind mount local directory to container directory
+      - ../mlruns:/app/mlruns # Bind mount local directory to container directory
   
   models-xdc:
     build:
